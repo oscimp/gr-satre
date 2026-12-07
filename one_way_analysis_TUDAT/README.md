@@ -53,3 +53,17 @@ and the resuling delay difference (wrt VSL01 as reference, and removing the time
 as a function of recording time:
 
 <img src="delaydiff_vs_time.png">
+
+## Autosuspend on USB for B210
+
+```
+for d in /sys/bus/usb/devices/*; do if [ -f "$d/idVendor" ]; then echo "$d $(cat "$d/idVendor"):$(cat "$d/idProduct")"; fi; done
+```
+```
+$ lsusb | grep Ettu
+Bus 002 Device 031: ID 2500:0020 Ettus Research LLC USRP B210
+```
+
+```
+# echo "-1" > /sys/bus/usb/devices/2-6/power/autosuspend
+```
