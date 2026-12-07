@@ -1,6 +1,6 @@
 # SATRE HiRate data: Status of Frame Fields
 
-Every example below is a real frame from **SP01** (code 3, modem serial 262), decoded with `decode.py` from the captures made with search_peak.m.
+Every example below is a real frame from **SP01** (code 3, modem serial 262), decoded with `decode.py` from the captures made with ``search_peak.m`` found in ``../one_way_analysis_TUDAT``.
 
 Legend used in the tables: **known** = checked against BIPM data or obvious from the data; **guess** = consistent
 with the data but not proven; **unknown** = no idea yet.
