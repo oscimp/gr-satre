@@ -1,11 +1,16 @@
+# Orbit determination from the downlink differential time of arrival measurements
+
+See <a href="orbit_determination/">this directory</a> for the processing script.
+
 ## Converting PRN sequence to a binary file compatible with GNU Radio
 
-
-``taps.txt`` is converted to binary files with the Octave script
+Preliminary tests using GNU Radio Companion: ``taps.txt`` is converted to binary files readily opened by the ``File Source`` with the Octave script
 ```
 load ../taps.txt
 for k=1:size(taps)(1) ; nom=['code',num2str(k,"%02d"),'.bin'],f=fopen(nom,'w');d=taps(k,:)*2-1;fwrite(f,d,'int8');fclose(f);end
 ```
+
+## GPS upside down: NMI emitter (coarse) coordinates
 
 Emitter locations (according to https://webtai.bipm.org/ftp/pub/tai/data/2025/time_transfer/twstft/):
 
@@ -56,14 +61,18 @@ as a function of recording time:
 
 ## Autosuspend on USB for B210
 
+USB seems to provide a "feature" of powering down USB devices not used for some time. This behaviour
+is most inconvenient for long-term monitoring using the Ettus Research B210 SDR. Some of the steps
+leading to a robust and reliable long term measurement with no loss of data from the USB-connected B210 (not sure which step actually solved the problem):
 ```
 for d in /sys/bus/usb/devices/*; do if [ -f "$d/idVendor" ]; then echo "$d $(cat "$d/idVendor"):$(cat "$d/idProduct")"; fi; done
 ```
+and
 ```
 $ lsusb | grep Ettu
 Bus 002 Device 031: ID 2500:0020 Ettus Research LLC USRP B210
 ```
-
+and
 ```
 # echo "-1" > /sys/bus/usb/devices/2-6/power/autosuspend
 ```
